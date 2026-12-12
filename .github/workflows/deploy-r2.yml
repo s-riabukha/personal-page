@@ -1,0 +1,50 @@
+name: Upload Website
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: install requirements
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+        pip install -r requirements.txt
+    - name: render html pdf. upload r2
+      run: |
+        make r2_upload
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        R2_BUCKET: ${{ secrets.R2_BUCKET }}
+
+  purge-cache:
+    needs: deploy
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Purge Cloudflare cache
+      env:
+        CF_PURGE_API_TOKEN: ${{ secrets.CF_PURGE_API_TOKEN }}
+        CF_ZONE_IDS: ${{ secrets.CF_ZONE_IDS }}
+      run: |
+        set -euo pipefail
+        for ZONE_ID in ${CF_ZONE_IDS}; do
+          response=$(curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_PURGE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          echo "${response}"
+          echo "${response}" | jq -e '.success' >/dev/null
+        done

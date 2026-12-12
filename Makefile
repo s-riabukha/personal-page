@@ -9,7 +9,12 @@ CONFFILE=$(BASEDIR)/pelicanconf.py
 PUBLISHCONF=$(BASEDIR)/publishconf.py
 CVPDFCONF=$(BASEDIR)/cv.py
 
-S3_BUCKET=ryabukha.pp.ua
+R2_BUCKET ?= personal-page
+ifeq ($(strip $(R2_BUCKET)),)
+R2_BUCKET := personal-page
+endif
+CF_ACCOUNT_ID ?=
+R2_ENDPOINT ?= https://$(CF_ACCOUNT_ID).r2.cloudflarestorage.com
 
 
 DEBUG ?= 0
@@ -42,7 +47,7 @@ help:
 	@echo '   make serve-global [SERVER=0.0.0.0]  serve (as root) to $(SERVER):80    '
 	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
 	@echo '   make devserver-global               regenerate and serve on 0.0.0.0    '
-	@echo '   make s3_upload                      upload the web site via S3         '
+	@echo '   make r2_upload                      upload the web site via R2         '
 	@echo '                                                                          '
 	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
 	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
@@ -75,8 +80,13 @@ publish:
 pdf:
 	python "$(CVPDFCONF)" "$(OUTPUTDIR)"
 
-s3_upload: publish pdf
-	aws s3 sync "$(OUTPUTDIR)"/ s3://$(S3_BUCKET) --acl public-read --delete
+r2_upload: publish pdf
+	AWS_REGION=auto \
+	AWS_REQUEST_CHECKSUM_CALCULATION=when_required \
+	AWS_RESPONSE_CHECKSUM_VALIDATION=when_required \
+	aws s3 sync "$(OUTPUTDIR)"/ s3://$(R2_BUCKET) \
+		--endpoint-url "$(R2_ENDPOINT)" \
+		--delete
 
 
-.PHONY: html help clean regenerate serve serve-global devserver publish s3_upload
+.PHONY: html help clean regenerate serve serve-global devserver publish pdf r2_upload

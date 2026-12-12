@@ -6,3 +6,9 @@ html
 
 !/**/.gitignore
 !/.github
+
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+!infra/.terraform.lock.hcl

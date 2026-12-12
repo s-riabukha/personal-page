@@ -1,14 +1,42 @@
-[![issue-cert](https://github.com/ryabukha/ryabukha.pp.ua/actions/workflows/issue-cert.yml/badge.svg?event=schedule)](https://github.com/ryabukha/ryabukha.pp.ua/actions/workflows/issue-cert.yml)
 # ryabukha.pp.ua
 personal page
 
-env:
-```
-sudo apt install python3.10-venv
+## Local setup
 
+```bash
+sudo apt install python3-venv
 python3 -m venv venv
-
 source venv/bin/activate
-
 pip install -r requirements.txt
+```
+
+## Local deploy (`make r2_upload`)
+
+```bash
+export CF_ACCOUNT_ID="<cloudflare-account-id>"
+export AWS_ACCESS_KEY_ID="<r2-access-key-id>"
+export AWS_SECRET_ACCESS_KEY="<r2-secret-access-key>"
+export R2_BUCKET="personal-page" # optional, defaults to personal-page
+
+make r2_upload
+```
+
+## GitHub Secrets (`.github/workflows/deploy-r2.yml`)
+
+- `R2_ACCESS_KEY_ID` — R2 API token Access Key ID (Object Read & Write for `personal-page`)
+- `R2_SECRET_ACCESS_KEY` — R2 API token Secret Access Key
+- `CF_ACCOUNT_ID` — Cloudflare Account ID
+- `R2_BUCKET` — R2 bucket name (`personal-page`)
+- `CF_PURGE_API_TOKEN` — Cloudflare API token with `Zone:Cache Purge:Purge` for both zones
+- `CF_ZONE_IDS` — Cloudflare Zone IDs for `ryabukha.pp.ua` and `riabukha.pp.ua` separated by a space
+
+## Terraform (`infra/`)
+
+```bash
+export CLOUDFLARE_API_TOKEN="<cloudflare-api-token>"
+export TF_VAR_cloudflare_account_id="<cloudflare-account-id>"
+
+cd infra
+terraform init
+terraform apply
 ```
