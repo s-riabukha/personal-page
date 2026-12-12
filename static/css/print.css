@@ -1,12 +1,27 @@
 @page {
-  margin-top: 1.5cm;
-  margin-bottom: 1cm;
-  margin-left: 1.5cm;
-  margin-right: 1.5cm;
-  padding-top: 0cm;
-  padding-left: 0cm;
-  padding-right: 0cm;
+  margin: 1cm;
   size: A4 portrait;
+}
+
+#page-container,
+#content-wrap {
+  min-height: 0 !important;
+  height: auto !important;
+  position: static !important;
+  padding: 0 !important;
+}
+
+.container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+h1:empty {
+  display: none;
+}
+
+.block {
+  padding-bottom: 0.35em;
 }
 
 body {
