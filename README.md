@@ -1,5 +1,4 @@
-# ryabukha.pp.ua
-personal page
+# personal page
 
 ## Local setup
 

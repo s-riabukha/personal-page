@@ -25,7 +25,7 @@ def render_pdf(
 
 if __name__ == "__main__":
     source_html_file = os.path.join(sys.argv[1], "cv.html")
-    output_file = os.path.join(sys.argv[1], "sergiy_ryabukha_cv.pdf")
+    output_file = os.path.join(sys.argv[1], "serhii_riabukha_cv.pdf")
     render_pdf(source_html_file=source_html_file,
         output_file=output_file)
     print("ok")

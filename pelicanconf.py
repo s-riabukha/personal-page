@@ -3,7 +3,7 @@ import sys
 sys.path.append(os.curdir)
 from cv import CV_DATA
 
-AUTHOR = 'Sergiy Ryabukha'
+AUTHOR = 'Serhii Riabukha'
 SITENAME = 'Personal Page'
 SITEURL = ''
 
@@ -28,8 +28,8 @@ AUTHOR_FEED_RSS = None
 
 # Social widget
 SOCIAL = (('email', 'mailto:s.ryabukha@gmail.com', 's.ryabukha@gmail.com'),
-        ('github', 'https://github.com/ryabukha', 'github.com/ryabukha'),
-        ('linkedin.com', 'https://linkedin.com/in/sergiy-ryabukha', 'sergiy ryabukha'),
+        ('github', 'https://github.com/s-riabukha', 'github.com/s-riabukha'),
+        ('linkedin.com', 'https://linkedin.com/in/serhii-riabukha', 'serhii riabukha'),
         ('telegram', 'https://t.me/serg_ryabukha', 'serg_ryabukha'))
 
 DEFAULT_PAGINATION = False
