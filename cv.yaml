@@ -1,6 +1,6 @@
 ---
 name:
-  eng: "Sergiy Ryabukha"
+  eng: "Serhii Riabukha"
   ukr: "Сергій Рябуха"
 photo:
   path: "./static/photo/smile128.svg"
@@ -10,7 +10,7 @@ contacts:
   location: "Kyiv, Ukraine"
   tel: "+38 099 289 0420"
   email: "s.ryabukha@gmail.com"
-  linkedin: "linkedin.com/in/sergiy-ryabukha"
+  linkedin: "linkedin.com/in/serhii-riabukha"
 jobs_block_title: "Responsibilities"
 jobs:
   - name: "Horoshop - DevOps engineer"
