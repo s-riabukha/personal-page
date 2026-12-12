@@ -1,53 +1,53 @@
 {% extends "base.html" %}
 
-{% block title %}CV{% endblock %}
+{% block title %}CV{% endblock title %}
 {% block css %}
-<link rel="stylesheet" href="./static/css/cv.css">
-<link rel="stylesheet" href="./static/css/print.css" media="print">
-{% endblock %}
+<link rel="stylesheet" href="/css/cv.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
+{% endblock css %}
 
 {% block downloadpdf %}
-<a href="./serhii_riabukha_cv.pdf" class="button primary">
+<a href="/serhii_riabukha_cv.pdf" class="button primary">
   download pdf
 </a>
-{% endblock %}
+{% endblock downloadpdf %}
 
 {% block content %}
+{% set cv = load_data(path="cv.yaml") %}
 <div class="row">
   <div class="col-2 cv-print">
-    <img src="{{ CV_DATA.photo.path }}">
+    <img src="{{ cv.photo.path }}">
   </div>
   <div class="col-5 cv-print">
     <div class="title-name">
-      {{ CV_DATA.name.eng }}</br>
-      ({{ CV_DATA.name.ukr }})
+      {{ cv.name.eng }}</br>
+      ({{ cv.name.ukr }})
     </div>
     <div class="title-job">
-      {{ CV_DATA.job.title }}
+      {{ cv.job.title }}
     </div>
   </div>
   <div class="col-1"></div>
   <div class="col-4 cv-print">
     <div>
-      {{ CV_DATA.contacts.location }}
+      {{ cv.contacts.location }}
     </div>
     <div>
-      <strong>{{ CV_DATA.contacts.tel }}</strong></br>
-      <strong>{{ CV_DATA.contacts.email }}</strong></br>
+      <strong>{{ cv.contacts.tel }}</strong></br>
+      <strong>{{ cv.contacts.email }}</strong></br>
     </div>
   </div>
 </div>
 
 <div class="is-full-width"></div>
 
-
 <div class="row">
   <div class="col-7 cv-print">
     <div class="header-blue block">
-      {{ CV_DATA.jobs_block_title }}
+      {{ cv.jobs_block_title }}
     </div>
 
-    {% for job in CV_DATA.jobs %}
+    {% for job in cv.jobs %}
     <div class="block">
       <div class="header-job">
         {{ job.name }}
@@ -56,32 +56,32 @@
         {{ job.years }}
       </div>
       <div>
-        {{ job.description | replace("\n", "<br>\n")}}
+        {% for line in job.description | split(pat="\n") %}
+        {{ line }}{% if not loop.last %}<br>{% endif %}
+        {% endfor %}
       </div>
     </div>
     {% endfor %}
 
     <div class="header-blue block">
-      {{ CV_DATA.experience_block_title }}
+      {{ cv.experience_block_title }}
     </div>
 
     <div class="block">
       <ul class="ul">
-        {% for exp in CV_DATA.experience %}
+        {% for exp in cv.experience %}
         <li>{{ exp }}</li>
         {% endfor %}
       </ul>
     </div>
-
   </div>
   <div class="col-1"></div>
   <div class="col-4 cv-print">
-
     <div class="header-blue block">
-      {{ CV_DATA.education_block_title }}
+      {{ cv.education_block_title }}
     </div>
 
-    {% for edu in CV_DATA.education %}
+    {% for edu in cv.education %}
     <div class="block">
       <div>
         <strong>{{ edu.name }}.</strong> {{ edu.description }}
@@ -93,10 +93,10 @@
     {% endfor %}
 
     <div class="header-blue block">
-      {{ CV_DATA.courses_block_title }}
+      {{ cv.courses_block_title }}
     </div>
 
-    {% for cours in CV_DATA.courses %}
+    {% for cours in cv.courses %}
     <div class="block">
       <div>
         <strong>{{ cours.name }}.</strong> {{ cours.description }}
@@ -108,17 +108,16 @@
     {% endfor %}
 
     <div class="header-blue block">
-      {{ CV_DATA.languages_block_title }}
+      {{ cv.languages_block_title }}
     </div>
 
     <div class="block">
       <div>
-        {% for lang in CV_DATA.languages %}
+        {% for lang in cv.languages %}
         {{ lang.name }} - {{ lang.level }}</br>
         {% endfor %}
       </div>
     </div>
-
   </div>
 </div>
-{% endblock %}
+{% endblock content %}

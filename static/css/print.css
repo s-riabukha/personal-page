@@ -44,3 +44,7 @@ body {
   display: table-cell;
   vertical-align: top;
 }
+
+.hide-pr {
+  display: none !important;
+}

@@ -31,21 +31,21 @@ resource "cloudflare_ruleset" "index_rewrite" {
   for_each = toset(var.domains)
 
   zone_id     = data.cloudflare_zone.domains[each.value].id
-  name        = "Rewrite root to index.html"
-  description = "R2 custom domains do not map / to index.html."
+  name        = "Rewrite directory paths to index.html"
+  description = "R2 custom domains do not map directories to index.html."
   kind        = "zone"
   phase       = "http_request_transform"
 
   rules = [{
-    ref         = "rewrite_root_to_index"
-    description = "Serve index.html for the site root"
-    expression  = "(http.host eq \"${each.value}\" and http.request.uri.path eq \"/\")"
+    ref         = "rewrite_trailing_slash_to_index"
+    description = "Append index.html to paths that end with /"
+    expression  = "(http.host eq \"${each.value}\" and ends_with(http.request.uri.path, \"/\"))"
     action      = "rewrite"
     enabled     = true
     action_parameters = {
       uri = {
         path = {
-          value = "/index.html"
+          expression = "concat(http.request.uri.path, \"index.html\")"
         }
       }
     }

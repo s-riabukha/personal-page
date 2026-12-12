@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}{{ SITENAME }}{% endblock %}
+{% block title %}{{ config.title }}{% endblock title %}
 
 {% block content %}
-
 <div class="is-center">
     <div>
         <div>
-            <img src="./static/photo/smile128.svg">
+            <img src="/photo/smile128.svg">
         </div>
         <div>
             <h1>Serhii Riabukha</h1>
@@ -17,7 +16,6 @@
             <p>ERR_NO_PRETTY_SITE_FOUND</p>
         </div>
         <div class="row">
-
             <button class="button col primary" type="button"
                 onclick="window.location='https://github.com/s-riabukha'">Visit my
                 GitHub
@@ -27,4 +25,4 @@
         </div>
     </div>
 </div>
-{% endblock %}
+{% endblock content %}

@@ -1,0 +1,19 @@
+base_url = "https://ryabukha.pp.ua"
+title = "Personal Page"
+default_language = "en"
+compile_sass = false
+generate_feeds = false
+build_search_index = false
+
+[extra]
+menu = [
+  { title = "home", url = "/" },
+  { title = "cv", url = "/cv/" },
+  { title = "contact", url = "/contact/" },
+]
+social = [
+  { type = "email", url = "mailto:s.ryabukha@gmail.com", name = "s.ryabukha@gmail.com" },
+  { type = "github", url = "https://github.com/s-riabukha", name = "github.com/s-riabukha" },
+  { type = "linkedin.com", url = "https://linkedin.com/in/serhii-riabukha", name = "serhii riabukha" },
+  { type = "telegram", url = "https://t.me/serg_ryabukha", name = "serg_ryabukha" },
+]

@@ -2,12 +2,15 @@
 
 ## Local setup
 
+Install [Zola](https://www.getzola.org/documentation/getting-started/installation/) and Chrome or Chromium.
+
 ```bash
-sudo apt install python3-venv
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+make build
+make serve
+make pdf
 ```
+
+`make pdf` prints `/cv/` with headless Chrome. Override the browser with `make pdf CHROME=chromium` if needed.
 
 ## Local deploy (`make r2_upload`)
 

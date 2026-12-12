@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="is-center">
+    <div class="row is-center">
+        {% for item in config.extra.social %}
+        <a class="button primary col-6" href="{{ item.url }}">{{ item.type }}: {{ item.name }}</a>
+        <div class="is-full-width"></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

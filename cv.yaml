@@ -3,7 +3,7 @@ name:
   eng: "Serhii Riabukha"
   ukr: "Сергій Рябуха"
 photo:
-  path: "./static/photo/smile128.svg"
+  path: "/photo/smile128.svg"
 job:
   title: "DevOps, System Administrator"
 contacts:

@@ -1,40 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>{% block title %}{% endblock %}</title>
-    <link rel="stylesheet" href="./static/css/chota.min.css" />
-    <link rel="stylesheet" href="./static/css/chota.var.css" />
+    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <link rel="stylesheet" href="/css/chota.min.css" />
+    <link rel="stylesheet" href="/css/chota.var.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="./static/ico/apple-touch-icon.png"
+      href="/ico/apple-touch-icon.png"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="./static/ico/favicon-32x32.png"
+      href="/ico/favicon-32x32.png"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="16x16"
-      href="./static/ico/favicon-16x16.png"
+      href="/ico/favicon-16x16.png"
     />
-    <link rel="manifest" href="./static/ico/site.webmanifest" />
-    {% block css %}{% endblock %}
+    <link rel="manifest" href="/ico/site.webmanifest" />
+    {% block css %}{% endblock css %}
   </head>
 
   <body>
     <section class="container" id="page-container">
       <div id="content-wrap">
         <nav class="nav hide-pr">
-          <div class="nav-center">{% block downloadpdf %}{% endblock %}</div>
+          <div class="nav-center">{% block downloadpdf %}{% endblock downloadpdf %}</div>
           <div class="nav-right">
-            {% for title, link in MENUITEMS %}
-            <a href="{{ link }}" class="button"> {{ title }} </a>
+            {% for item in config.extra.menu %}
+            <a href="{{ item.url }}" class="button">{{ item.title }}</a>
             {% endfor %}
           </div>
         </nav>
@@ -42,7 +42,7 @@
         <div>
           <h1></h1>
 
-          {% block content %}{% endblock %}
+          {% block content %}{% endblock content %}
         </div>
       </div>
       <footer id="footer" class="is-right hide-pr">
